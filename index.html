@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voyager — Travel Planner</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-logo">VOYAGER</div>
+    <div class="nav-links">
+      <a href="#explore" class="nav-link active" data-tab="explore">Explore</a>
+      <a href="#planner" class="nav-link" data-tab="planner">My Itinerary</a>
+    </div>
+    <div class="nav-trip-count">
+      <span id="trip-count">0</span> days planned
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Where will you go next?</p>
+      <h1 class="hero-title">Explore the<br /><em>world's finest</em><br />destinations.</h1>
+      <div class="search-bar">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="search-input" placeholder="Search destinations, countries..." />
+      </div>
+    </div>
+    <div class="hero-scroll-hint">scroll to explore ↓</div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main>
+
+    <!-- EXPLORE TAB -->
+    <section id="explore-section" class="section">
+
+      <!-- Filter Bar -->
+      <div class="filter-bar">
+        <span class="filter-label">Filter by:</span>
+        <div class="filter-pills">
+          <button class="pill active" data-filter="all">All</button>
+          <button class="pill" data-filter="europe">Europe</button>
+          <button class="pill" data-filter="asia">Asia</button>
+          <button class="pill" data-filter="americas">Americas</button>
+          <button class="pill" data-filter="africa">Africa</button>
+          <button class="pill" data-filter="oceania">Oceania</button>
+        </div>
+        <span class="results-count"><span id="results-num">12</span> destinations</span>
+      </div>
+
+      <!-- Destination Grid -->
+      <div class="destinations-grid" id="destinations-grid"></div>
+
+    </section>
+
+    <!-- PLANNER TAB -->
+    <section id="planner-section" class="section hidden">
+
+      <div class="planner-layout">
+
+        <!-- Left: Trip Builder -->
+        <div class="planner-left">
+          <h2 class="planner-heading">Build Your Itinerary</h2>
+          <p class="planner-sub">Add destinations from the Explore tab, then organise your days below.</p>
+
+          <div class="add-day-bar">
+            <input type="text" id="day-title-input" placeholder="Day title (e.g. Arrive in Tokyo)" />
+            <input type="date" id="day-date-input" />
+            <button class="btn-primary" id="add-day-btn">+ Add Day</button>
+          </div>
+
+          <div id="itinerary-list" class="itinerary-list">
+            <div class="empty-state" id="empty-state">
+              <div class="empty-icon">✦</div>
+              <p>Your itinerary is empty.<br />Add destinations or create days above.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Summary -->
+        <div class="planner-right">
+          <div class="summary-card">
+            <h3 class="summary-heading">Trip Summary</h3>
+            <div class="summary-stats">
+              <div class="stat">
+                <span class="stat-num" id="stat-days">0</span>
+                <span class="stat-label">Days</span>
+              </div>
+              <div class="stat">
+                <span class="stat-num" id="stat-destinations">0</span>
+                <span class="stat-label">Destinations</span>
+              </div>
+              <div class="stat">
+                <span class="stat-num" id="stat-countries">0</span>
+                <span class="stat-label">Countries</span>
+              </div>
+            </div>
+            <div class="summary-destinations" id="summary-dest-list"></div>
+            <button class="btn-outline" id="export-btn">Export Itinerary</button>
+            <button class="btn-ghost" id="clear-btn">Clear All</button>
+          </div>
+
+          <div class="tips-card">
+            <h4 class="tips-heading">Travel Tips</h4>
+            <ul class="tips-list" id="tips-list"></ul>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- DESTINATION MODAL -->
+  <div class="modal-backdrop hidden" id="modal-backdrop">
+    <div class="modal" id="modal">
+      <button class="modal-close" id="modal-close">×</button>
+      <div class="modal-hero" id="modal-hero-img"></div>
+      <div class="modal-body">
+        <div class="modal-meta">
+          <span class="modal-region" id="modal-region"></span>
+          <span class="modal-badge" id="modal-badge"></span>
+        </div>
+        <h2 class="modal-title" id="modal-title"></h2>
+        <p class="modal-desc" id="modal-desc"></p>
+        <div class="modal-facts" id="modal-facts"></div>
+        <div class="modal-highlights">
+          <h4>Top Experiences</h4>
+          <ul id="modal-highlights-list"></ul>
+        </div>
+        <button class="btn-primary modal-add-btn" id="modal-add-btn">+ Add to Itinerary</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
